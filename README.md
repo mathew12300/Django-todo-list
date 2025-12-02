@@ -82,7 +82,7 @@ source .venv/bin/activate
 
 
 
-### 5**Apply migrations**
+### 3️⃣**Apply migrations**
 
 ```
 python manage.py migrate
@@ -90,7 +90,7 @@ python manage.py migrate
 
 ---
 
-### 6 **Run the development server**
+### 4️⃣ **Run the development server**
 
 ```
 python manage.py runserver
