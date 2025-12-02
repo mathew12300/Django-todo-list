@@ -80,23 +80,9 @@ source .venv/bin/activate
 
 ---
 
-### 3️⃣ **Install dependencies**
 
-```
-pip install -r requirements.txt
-```
 
-(If you don't have `requirements.txt`, run:
-
-```
-pip freeze > requirements.txt
-```
-
-)
-
----
-
-### 4️⃣ **Apply migrations**
+### 5**Apply migrations**
 
 ```
 python manage.py migrate
@@ -104,7 +90,7 @@ python manage.py migrate
 
 ---
 
-### 5️⃣ **Run the development server**
+### 6 **Run the development server**
 
 ```
 python manage.py runserver
