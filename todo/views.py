@@ -1,0 +1,39 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from .forms import TodoForm
+from .models import Todo
+
+def todos(request):
+    if request.method == 'POST':
+        form = TodoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('todos')
+    else:
+        form = TodoForm()
+
+    todos = Todo.objects.all()
+    return render(request, 'todos.html', {'todos': todos, 'form': form})
+ 
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Todo
+
+def todo(request, pk):
+    todo = get_object_or_404(Todo, pk=pk)
+
+    change_status = request.GET.get('change_status')
+    
+    if change_status:
+        todo.is_done = True
+        todo.save()
+        return redirect('todo', pk=pk)
+
+    return render(request, 'todo.html', {'todo': todo})
+
+  
+       
+    
+
+def remove(request, item_id):
+    item = get_object_or_404(Todo, id=item_id)
+    item.delete()
+    return redirect('todos')
